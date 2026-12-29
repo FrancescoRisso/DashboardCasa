@@ -38,6 +38,9 @@ import CyclicAction from "./CyclicAction";
 import ElectricityItem from "./ElectricityItem";
 import Modal from "./Modal";
 
+const RED = "#FE9E9E";
+const YELLOW = "#ffdb81";
+
 class Electricity extends React.Component {
 	static contextType = Context;
 
@@ -75,14 +78,14 @@ class Electricity extends React.Component {
 
 	updateFroniusData = () => {
 		apiCall("/consumptions/fronius")
-			.then((data) => this.setState({ froniusValues: data }))
-			.catch((err) => this.setState({ froniusValues: "Error" }));
+			.then(data => this.setState({ froniusValues: data }))
+			.catch(err => this.setState({ froniusValues: "Error" }));
 	};
 
 	updateBticinoData = () => {
 		apiCall("/consumptions/bticino")
-			.then((data) => this.setState({ bticinoValues: data }))
-			.catch((err) => this.setState({ bticinoValues: "Error" }));
+			.then(data => this.setState({ bticinoValues: data }))
+			.catch(err => this.setState({ bticinoValues: "Error" }));
 	};
 
 	doModalOpen = () => {
@@ -138,6 +141,10 @@ class Electricity extends React.Component {
 						fontSizeGroup="titles-consumptions"
 						updateFontSize={this.state.updateFontSize}
 						arrange={"row"}
+						colors={[
+							[4.5, 5.5, YELLOW],
+							[5.5, null, RED],
+						]}
 					/>
 					<ElectricityItem
 						padding={"pl"}

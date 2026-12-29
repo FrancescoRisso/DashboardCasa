@@ -22,6 +22,7 @@ props:
 		when opening modals)
 	- group (optional): the name of the group the instance belongs to
 	- icon (optional): an icon to be inserted before the text
+	- color (optional): the text color (black by default)
 	
 functions:
 	- displayTextWidth: given a string and a font size in the format "fontSize fontFamily", returns
@@ -61,7 +62,7 @@ class AdaptiveFontSize extends React.Component {
 		counter++;
 		this.state = {
 			id: `adaptiveFontSize-${thisId}`,
-			fontSize: null
+			fontSize: null,
 		};
 	}
 
@@ -105,7 +106,7 @@ class AdaptiveFontSize extends React.Component {
 		window.removeEventListener("resize", this.updateFontSize);
 	};
 
-	componentDidUpdate = (prevProps) => {
+	componentDidUpdate = prevProps => {
 		if (prevProps.recalc && !this.props.recalc) setTimeout(this.updateFontSize, 200);
 	};
 
@@ -121,7 +122,7 @@ class AdaptiveFontSize extends React.Component {
 								: this.state.fontSize,
 						verticalAlign: "middle",
 						maxHeight: "100%",
-						margin: "0"
+						margin: "0",
 					}}
 				>
 					{this.props.icon ? (
