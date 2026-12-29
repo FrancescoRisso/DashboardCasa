@@ -51,7 +51,7 @@ class DigitPicker extends React.Component {
 					);
 
 					const decimal =
-						(parseInt(prev_state.set_temperature.split(".")[1]) + this.offset_decimal(plus)) % 10;
+						(parseInt(prev_state.set_temperature.split(".")[1]) + this.offset_decimal(plus) + 10) % 10;
 
 					return { set_temperature: `${unit}.${decimal}` };
 				});
