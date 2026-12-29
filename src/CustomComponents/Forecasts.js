@@ -47,39 +47,34 @@ class Previsioni extends React.Component {
 			currentWeather: null,
 			currentWeatherResize: false,
 			forecasts: [],
-			forecastsResize: false
+			forecastsResize: false,
 		};
 	}
 
 	loadForecasts = () => {
 		apiCall("/weatherNow")
-			.then((data) => {
+			.then(data => {
 				this.setState({ currentWeather: data, currentWeatherResize: true }, () => {
 					this.setState({ currentWeatherResize: false });
 				});
 			})
-			.catch((err) => {
+			.catch(err => {
 				this.setState({ currentWeather: "Error", currentWeatherResize: true }, () => {
 					this.setState({ currentWeatherResize: false });
 				});
 			});
 
 		apiCall("/weatherForecast")
-			.then((data) => {
+			.then(data => {
 				this.setState({ forecasts: data, forecastsResize: true }, () => {
 					this.setState({ forecastsResize: false });
 				});
 			})
-			.catch((err) => {
+			.catch(err => {
 				this.setState({ forecasts: "Error", forecastsResize: true }, () => {
 					this.setState({ forecastsResize: false });
 				});
 			});
-	};
-
-	componentDidUpdate = () => {
-		if (this.state.currentWeather !== null && this.state.currentWeather !== "Error")
-			document.getElementById("forecast-now").innerHTML = this.state.currentWeather.icon;
 	};
 
 	componentDidMount = () => {
@@ -98,7 +93,11 @@ class Previsioni extends React.Component {
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						<div className={this.props.arrange === "col" ? "h-100percent" : "row m-0 w-100percent h-100percent"}>
+						<div
+							className={
+								this.props.arrange === "col" ? "h-100percent" : "row m-0 w-100percent h-100percent"
+							}
+						>
 							<div
 								className={
 									this.props.arrange === "col"
@@ -112,7 +111,11 @@ class Previsioni extends React.Component {
 								<div className="row m-0 px-2 h-65percent">
 									<div className="col-6 p-0 h-100percent">
 										<div className="h-100percent">
-											<div id="forecast-now" className="h-100percent" />
+											<img
+												className="h-100percent center-horizontally"
+												alt=""
+												src={this.state.currentWeather?.icon ?? ""}
+											/>
 										</div>
 									</div>
 									<div className="col-6 p-0 h-100percent">
@@ -146,7 +149,7 @@ class Previsioni extends React.Component {
 								{this.state.forecasts === "Error" ? (
 									<p className="text-center col-12">Si è verificato un errore.</p>
 								) : (
-									this.state.forecasts.map((day) => (
+									this.state.forecasts.map(day => (
 										<SingleDayForecast
 											day={day.day}
 											icon={day.icon}
@@ -155,7 +158,7 @@ class Previsioni extends React.Component {
 											key={day.day}
 											fontSizeGroups={{
 												day: "forecasts-days",
-												temperatures: "forecasts-temperatures"
+												temperatures: "forecasts-temperatures",
 											}}
 											recalc={this.state.forecastsResize}
 										/>
