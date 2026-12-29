@@ -88,8 +88,11 @@ class MainPage extends React.Component {
 						</div>
 					</div>
 					<div className="row py-2 mx-auto h-15">
-						{pages.map((page) => (
-							<div className="col-6 m-0 p-0 pr-1 h-100percent" key={page.name}>
+						{pages.map((page, index) => (
+							<div
+								className={`col-6 m-0 p-0 ${index === 0 ? "pr-1" : "pl-1"} h-100percent`}
+								key={page.name}
+							>
 								<Link to={page.link}>
 									<button className="w-100percent h-100percent btn btn-primary">
 										<AdaptiveFontSize
@@ -146,7 +149,7 @@ class MainPage extends React.Component {
 					</div>
 				</div>
 				<div className="py-2 mx-auto h-20">
-					{pages.map((page) => (
+					{pages.map(page => (
 						<div className="m-0 p-0 pb-1 h-50percent" key={page.name}>
 							<Link to={page.link}>
 								<button className="w-100percent h-100percent btn btn-primary">
