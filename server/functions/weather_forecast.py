@@ -2,8 +2,8 @@ import json
 from urllib.request import Request, urlopen
 
 from flask import Flask, Response
-from functions.constants import FORECAST_DAYS
-from functions.log import printLog
+from functions.constants import FORECAST_DAYS  # type: ignore
+from functions.log import printLog  # type: ignore
 from lxml import etree
 
 
@@ -46,7 +46,6 @@ def weatherForecast_def(app: Flask) -> str | Response:
                 day: str = page.xpath(  # type: ignore
                     f"//div[@id='weather-days']/a[{i}]/div/div/{"span/" if i > 2 else ""}text()"
                 )[0]
-            print(day)
 
             forecast: dict[str, str] = {  # type: ignore
                 "day": day.strip().capitalize(),
