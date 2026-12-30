@@ -31,7 +31,7 @@ def describe_room(
     }
 
 
-def get_heating_on_off(app: Flask|None, settings: dict[str, str]) -> bool:
+def get_heating_on_off(app: Flask | None, settings: dict[str, str]) -> bool:
     if app is not None:
         printLog(app, "Info", f"Serving heating ON/OFF status")
 
@@ -53,3 +53,17 @@ def heating_status_def(app: Flask, heating: bool, settings: dict[str, str]) -> s
     return json.dumps(
         [describe_room(room, heating, settings) for room in main_rooms],
     )
+
+
+def get_heating_winter_summer(app: Flask | None, settings: dict[str, str]) -> str:
+    if app is not None:
+        printLog(app, "Info", f"Serving heating summer/winter status")
+
+    cmi_reader = requests.get(
+        f"http://192.168.0.195/schematic_files/1.cgi",
+        auth=HTTPBasicAuth(settings["CMI_username"], settings["CMI_password"]),
+    )
+
+    cmi_xml = etree.XML(f"<data>{cmi_reader.text}</data>")
+
+    return "winter" if cmi_xml[5].attrib["changefrom"].strip() == "0" else "summer"

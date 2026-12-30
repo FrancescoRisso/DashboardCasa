@@ -42,7 +42,7 @@ def bticino_consumptions_def(app: Flask) -> str:
 
 
 def insert_based_on_sign(
-    values: dict[str, float | str], val: int, name_pos: str, name_neg: str
+    values: dict[str, float | str], val: float, name_pos: str, name_neg: str
 ):
     if val > 0:
         values[name_pos] = val
