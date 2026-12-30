@@ -34,10 +34,6 @@ class SingleDayForecast extends React.Component {
 		this.state = {};
 	}
 
-	componentDidMount = () => {
-		document.getElementById(`icon-${this.props.day}`).innerHTML = this.props.icon;
-	};
-
 	render() {
 		return (
 			<div className="row m-0 w-100" style={{ height: `${100 / this.props.count}%` }}>
@@ -50,7 +46,7 @@ class SingleDayForecast extends React.Component {
 					/>
 				</div>
 				<div className="col-2 mx-0 h-100percent w-100 p-0">
-					<div id={`icon-${this.props.day}`} className="h-100percent w-100"></div>
+					<img className="h-100percent w-100" src={this.props.icon} alt=""></img>
 				</div>
 				<div className="col-6 mx-0 h-100percent px-1">
 					<AdaptiveFontSize

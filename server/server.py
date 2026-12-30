@@ -5,8 +5,12 @@ from flask import Flask, request
 from functions.consumptions import bticino_consumptions_def, fronius_consumptions_def
 from functions.current_temperatures import current_temperatures
 from functions.current_weather import weatherNow_def
-from functions.exec_on_cmi import change_temperature, set_on_off
-from functions.heating_status import get_heating_on_off, heating_status_def
+from functions.exec_on_cmi import change_temperature, set_on_off, toggle_season_mode
+from functions.heating_status import (
+    get_heating_on_off,
+    get_heating_winter_summer,
+    heating_status_def,
+)
 from functions.log import printLog
 from functions.schedules import cron_action_def, get_schedules, override_schedules
 from functions.weather_forecast import weatherForecast_def
@@ -111,6 +115,19 @@ def change_heating_temp(room_id: str, temp: str):
 @app.route("/api/changeCoolingTemp/<room_id>/<temp>", methods=["GET"])
 def change_cooling_temp(room_id: str, temp: str):
     change_temperature(app, settings, int(room_id), float(temp), False)
+    return "{}"
+
+
+@app.route("/api/summerWinterMode", methods=["GET"])
+def summer_winter_mode():
+    return json.dumps(get_heating_winter_summer(app, settings))
+
+
+@app.route("/api/toggleSummerWinterMode", methods=["GET"])
+def toggle_summer_winter_mode():
+    toggle_season_mode(
+        app, settings, get_heating_winter_summer(None, settings) == "winter"
+    )
     return "{}"
 
 

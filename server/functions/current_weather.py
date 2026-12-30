@@ -1,5 +1,5 @@
 import json
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from flask import Flask
 from functions.log import printLog  # type: ignore
@@ -10,18 +10,19 @@ def weatherNow_def(app: Flask) -> str:
     printLog(app, "Info", "Serving current weather")
 
     try:
-        page = urlopen(
-            "https://weather.com/it-IT/weather/today/l/e256c2aae80f726e762e14af45d2afe36111106461810a2161276ae9c564f200"
+        request = Request(
+            "https://www.3bmeteo.com/meteo/manta", headers={"User-Agent": "Mozilla/5.0"}
         )
+
+        page = urlopen(request)
         page = page.read().decode("utf-8")
         page = etree.HTML(page)
 
-        svg = page.xpath("//svg[contains(@class,'CurrentConditions--wxIcon--BOjPq')]")[0]  # type: ignore
-        svg = etree.tostring(svg, pretty_print=True).decode("utf-8")  # type: ignore
+        svg: str = page.xpath("//div[@class='body']/div[@class='flex-center space-between']/div[1]/div[1]/div/img/@src")[0]  # type: ignore
 
         temp = page.xpath(  # type: ignore
-            "//span[contains(@class,'CurrentConditions--tempValue')]/text()"
-        )[0]
+            "//div[@class='body']/div[@class='flex-center space-between']/div[1]/div[1]/div/text()"
+        )[0][:-1]
 
         return json.dumps({"icon": svg, "temperature": temp})
 

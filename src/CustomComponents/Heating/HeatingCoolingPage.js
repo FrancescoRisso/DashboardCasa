@@ -49,20 +49,20 @@ class HeatingCoolingPage extends React.Component {
 
 	load_status = () => {
 		apiCall("/heatingStatus")
-			.then((data) => this.setState({ heating_status: data }))
-			.catch((err) => this.setState({ heating_status: "Error" }));
+			.then(data => this.setState({ heating_status: data }))
+			.catch(err => this.setState({ heating_status: "Error" }));
 	};
 
 	load_temperatures = () => {
 		apiCall(this.props.heating ? "/heatingTemperatures" : "/coolingTemperatures")
-			.then((data) => this.setState({ temperatures: data }))
-			.catch((err) => this.setState({ temperatures: "Error" }));
+			.then(data => this.setState({ temperatures: data }))
+			.catch(err => this.setState({ temperatures: "Error" }));
 	};
 
 	load_schedules = () => {
 		apiCall("/schedules")
-			.then((data) => this.setState({ schedules: data }))
-			.catch((err) => this.setState({ schedules: "Error" }));
+			.then(data => this.setState({ schedules: data }))
+			.catch(err => this.setState({ schedules: "Error" }));
 	};
 
 	horiz = this.props.orientation === "horizontal";
@@ -135,7 +135,10 @@ class HeatingCoolingPage extends React.Component {
 										data={room_details}
 										heating={this.props.heating}
 										width={100 / this.state.temperatures.length}
-										reloadData={this.load_status}
+										reloadData={() => {
+											this.load_status();
+											setTimeout(this.load_temperatures, 10);
+										}}
 										index={index}
 										orientation={this.props.orientation}
 									/>
@@ -180,15 +183,15 @@ class HeatingCoolingPage extends React.Component {
 											orientation={this.props.orientation}
 											first={index === 0}
 											last={index === this.state.schedules.length}
-											update={(new_schedule) =>
-												this.setState((prev) => {
+											update={new_schedule =>
+												this.setState(prev => {
 													prev.schedules[index] = new_schedule;
 													return prev;
 												})
 											}
 											delete={() =>
-												this.setState((prev) => {
-													prev.schedules = prev.schedules.filter((sch) => sch !== schedule);
+												this.setState(prev => {
+													prev.schedules = prev.schedules.filter(sch => sch !== schedule);
 													return prev;
 												})
 											}
@@ -198,7 +201,7 @@ class HeatingCoolingPage extends React.Component {
 									<button
 										className=" btn w-100percent rounded fill-primary-light h-30percent"
 										onClick={() =>
-											this.setState((prev) => {
+											this.setState(prev => {
 												return {
 													schedules: [
 														...prev.schedules,

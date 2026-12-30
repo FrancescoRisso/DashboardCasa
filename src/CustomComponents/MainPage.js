@@ -30,15 +30,7 @@ import Temperature from "./Temperature";
 import Symbols from "./Symbols";
 import Electricity from "./Electricity";
 import Context from "./Context";
-import AdaptiveFontSize from "./AdaptiveFontSize";
-import Heating from "../images/heating.svg";
-import Cooling from "../images/cooling.svg";
-import { Link } from "react-router-dom";
-
-const pages = [
-	{ name: "Riscaldamento", link: "/heating" },
-	{ name: "Raffreddamento", link: "/cooling" },
-];
+import MainPageHeatingSummary from "./Heating/MainPageHeatingSummary";
 
 class MainPage extends React.Component {
 	static contextType = Context;
@@ -87,23 +79,7 @@ class MainPage extends React.Component {
 							<Electricity arrange="col" />
 						</div>
 					</div>
-					<div className="row py-2 mx-auto h-15">
-						{pages.map((page) => (
-							<div className="col-6 m-0 p-0 pr-1 h-100percent" key={page.name}>
-								<Link to={page.link}>
-									<button className="w-100percent h-100percent btn btn-primary">
-										<AdaptiveFontSize
-											className="text-center mb-0"
-											text={page.name}
-											group={"titles-onOff"}
-											icon={page.name === "Riscaldamento" ? Heating : Cooling}
-											recalc={this.state.updateFontSize}
-										/>
-									</button>
-								</Link>
-							</div>
-						))}
-					</div>
+					<MainPageHeatingSummary  arrange="row"/>
 					<Symbols />
 				</div>
 			);
@@ -145,23 +121,7 @@ class MainPage extends React.Component {
 						<Electricity arrange="row" />
 					</div>
 				</div>
-				<div className="py-2 mx-auto h-20">
-					{pages.map((page) => (
-						<div className="m-0 p-0 pb-1 h-50percent" key={page.name}>
-							<Link to={page.link}>
-								<button className="w-100percent h-100percent btn btn-primary">
-									<AdaptiveFontSize
-										className="text-center mb-0"
-										text={page.name}
-										group={"titles-onOff"}
-										icon={page.name === "Riscaldamento" ? Heating : Cooling}
-										recalc={this.state.updateFontSize}
-									/>
-								</button>
-							</Link>
-						</div>
-					))}
-				</div>
+				<MainPageHeatingSummary arrange="col"/>
 				<Symbols />
 			</div>
 		);
