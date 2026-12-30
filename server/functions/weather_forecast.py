@@ -29,19 +29,30 @@ def weatherForecast_def(app: Flask) -> str | Response:
             temps = page.xpath(  # type: ignore
                 f"//div[@id='weather-days']/a[{i}]/div/span[2]/span/text()"
             )
+            assert isinstance(temps, list)
 
-            minTemp: int = temps[0][:-1]  # type: ignore
-            maxTemp: int = temps[1][:-1]  # type: ignore
+            if len(temps) == 0:
+                minTemp: str = "n.d."
+                maxTemp: str = "n.d."
+            else:
+                minTemp: str = str(temps[0][:-1])  # type: ignore
+                maxTemp: str = str(temps[1][:-1])  # type: ignore
 
-            day: str = page.xpath(  # type: ignore
-                f"//div[@id='weather-days']/a[{i}]/div/span[1]/{"span/" if i > 2 else ""}text()"
-            )[0]
+            try:
+                day: str = page.xpath(  # type: ignore
+                    f"//div[@id='weather-days']/a[{i}]/div/span[1]/{"span/" if i > 2 else ""}text()"
+                )[0]
+            except IndexError:
+                day: str = page.xpath(  # type: ignore
+                    f"//div[@id='weather-days']/a[{i}]/div/div/{"span/" if i > 2 else ""}text()"
+                )[0]
+            print(day)
 
             forecast: dict[str, str] = {  # type: ignore
                 "day": day.strip().capitalize(),
                 "icon": icon,
-                "minTemp": str(minTemp),
-                "maxTemp": str(maxTemp),
+                "minTemp": minTemp,
+                "maxTemp": maxTemp,
             }
             forecasts.append(forecast)
 
