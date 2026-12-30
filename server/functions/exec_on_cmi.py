@@ -1,6 +1,6 @@
 import requests
 from flask import Flask
-from functions.constants import main_rooms
+from functions.constants import main_rooms  # type: ignore
 from functions.log import printLog  # type: ignore
 from requests.auth import HTTPBasicAuth
 
@@ -35,6 +35,16 @@ def change_temperature(
 
     requests.get(
         f"http://192.168.0.195/INCLUDE/change.cgi?changeadrx2={address}&changetox2={temperature}",
+        auth=HTTPBasicAuth(settings["CMI_username"], settings["CMI_password"]),
+        headers={"Referer": "http://192.168.0.195/schema.html"},
+    )
+
+
+def toggle_season_mode(app: Flask, settings: dict[str, str], is_winter: bool):
+    printLog(app, "Info", f"Switching between summer/winter mode")
+
+    requests.get(
+        f"http://192.168.0.195/INCLUDE/change.cgi?changeadrx2=0100014F00B100&changetox2={1 if is_winter else 0}",
         auth=HTTPBasicAuth(settings["CMI_username"], settings["CMI_password"]),
         headers={"Referer": "http://192.168.0.195/schema.html"},
     )
